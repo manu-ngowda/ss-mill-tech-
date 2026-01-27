@@ -3,7 +3,11 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
+const dns = require('dns');
 require('dotenv').config();
+
+// Force IPv4 DNS resolution (helps with MongoDB Atlas connectivity)
+dns.setDefaultResultOrder('ipv4first');
 
 const app = express();
 
@@ -19,16 +23,30 @@ app.use('/uploads', express.static('uploads'));
 console.log('Environment check:');
 console.log('PORT:', process.env.PORT);
 console.log('MONGODB_URI exists:', !!process.env.MONGODB_URI);
-console.log('MONGODB_URI (masked):', process.env.MONGODB_URI ? 
+console.log('MONGODB_URI (masked):', process.env.MONGODB_URI ?
   process.env.MONGODB_URI.replace(/:[^:@]+@/, ':****@') : 'NOT SET');
 
 // MongoDB Connection
 const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/ssmilltech';
 console.log('Connecting to:', mongoURI);
 
-mongoose.connect(mongoURI)
-.then(() => console.log('MongoDB Connected Successfully'))
-.catch(err => console.error('MongoDB Connection Error:', err));
+mongoose.connect(mongoURI, {
+  serverSelectionTimeoutMS: 10000,
+  socketTimeoutMS: 45000,
+  family: 4, // Use IPv4, skip trying IPv6
+})
+  .then(() => console.log('MongoDB Connected Successfully'))
+  .catch(err => {
+    console.error('MongoDB Connection Error:', err.message);
+    console.error('Error Code:', err.code);
+    if (err.code === 'ECONNREFUSED') {
+      console.log('\n💡 Troubleshooting:');
+      console.log('1. Check your internet connection');
+      console.log('2. Verify your IP is whitelisted in MongoDB Atlas (Network Access)');
+      console.log('3. Try changing your DNS to 8.8.8.8 (Google) or 1.1.1.1 (Cloudflare)');
+      console.log('4. Check if firewall/VPN is blocking MongoDB Atlas');
+    }
+  });
 
 // Quote Schema
 const quoteSchema = new mongoose.Schema({
@@ -39,7 +57,7 @@ const quoteSchema = new mongoose.Schema({
   email: { type: String, required: true },
   phone: { type: String, required: true },
   country: { type: String, required: true },
-  
+
   // Project Details
   industry: { type: String, required: true },
   service: { type: String, required: true },
@@ -50,17 +68,17 @@ const quoteSchema = new mongoose.Schema({
   timeline: { type: String, required: true },
   budget: String,
   message: { type: String, required: true },
-  
+
   // File uploads
   files: [String],
-  
+
   // Status tracking
-  status: { 
-    type: String, 
+  status: {
+    type: String,
     enum: ['pending', 'reviewed', 'quoted', 'accepted', 'rejected'],
     default: 'pending'
   },
-  
+
   // Timestamps
   submittedAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
@@ -82,7 +100,7 @@ const storage = multer.diskStorage({
 const fileFilter = (req, file, cb) => {
   const allowedTypes = /pdf|dwg|dxf|step|stp|igs|iges|stl|zip/;
   const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
-  
+
   if (extname) {
     return cb(null, true);
   } else {
@@ -90,7 +108,7 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-const upload = multer({ 
+const upload = multer({
   storage: storage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
   fileFilter: fileFilter
@@ -102,14 +120,14 @@ const contactSchema = new mongoose.Schema({
   email: { type: String, required: true },
   phone: { type: String, required: true },
   message: { type: String, required: true },
-  
+
   // Status tracking
-  status: { 
-    type: String, 
+  status: {
+    type: String,
     enum: ['new', 'read', 'replied', 'archived'],
     default: 'new'
   },
-  
+
   // Timestamps
   submittedAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
@@ -128,10 +146,10 @@ app.post('/api/contacts', async (req, res) => {
       phone: req.body.phone,
       message: req.body.message
     };
-    
+
     const contact = new Contact(contactData);
     await contact.save();
-    
+
     res.status(201).json({
       success: true,
       message: 'Contact form submitted successfully',
@@ -152,14 +170,14 @@ app.get('/api/contacts', async (req, res) => {
   try {
     const { status, page = 1, limit = 10 } = req.query;
     const query = status ? { status } : {};
-    
+
     const contacts = await Contact.find(query)
       .sort({ submittedAt: -1 })
       .limit(limit * 1)
       .skip((page - 1) * limit);
-    
+
     const count = await Contact.countDocuments(query);
-    
+
     res.json({
       success: true,
       contacts,
@@ -180,14 +198,14 @@ app.get('/api/contacts', async (req, res) => {
 app.get('/api/contacts/:id', async (req, res) => {
   try {
     const contact = await Contact.findById(req.params.id);
-    
+
     if (!contact) {
       return res.status(404).json({
         success: false,
         message: 'Contact not found'
       });
     }
-    
+
     res.json({
       success: true,
       contact
@@ -205,20 +223,20 @@ app.get('/api/contacts/:id', async (req, res) => {
 app.patch('/api/contacts/:id/status', async (req, res) => {
   try {
     const { status } = req.body;
-    
+
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,
       { status, updatedAt: Date.now() },
       { new: true }
     );
-    
+
     if (!contact) {
       return res.status(404).json({
         success: false,
         message: 'Contact not found'
       });
     }
-    
+
     res.json({
       success: true,
       message: 'Contact status updated',
@@ -237,14 +255,14 @@ app.patch('/api/contacts/:id/status', async (req, res) => {
 app.delete('/api/contacts/:id', async (req, res) => {
   try {
     const contact = await Contact.findByIdAndDelete(req.params.id);
-    
+
     if (!contact) {
       return res.status(404).json({
         success: false,
         message: 'Contact not found'
       });
     }
-    
+
     res.json({
       success: true,
       message: 'Contact deleted successfully'
@@ -266,10 +284,10 @@ app.post('/api/quotes', upload.array('files', 10), async (req, res) => {
       ...req.body,
       files: req.files ? req.files.map(file => file.filename) : []
     };
-    
+
     const quote = new Quote(quoteData);
     await quote.save();
-    
+
     res.status(201).json({
       success: true,
       message: 'Quote submitted successfully',
@@ -290,14 +308,14 @@ app.get('/api/quotes', async (req, res) => {
   try {
     const { status, page = 1, limit = 10 } = req.query;
     const query = status ? { status } : {};
-    
+
     const quotes = await Quote.find(query)
       .sort({ submittedAt: -1 })
       .limit(limit * 1)
       .skip((page - 1) * limit);
-    
+
     const count = await Quote.countDocuments(query);
-    
+
     res.json({
       success: true,
       quotes,
@@ -318,14 +336,14 @@ app.get('/api/quotes', async (req, res) => {
 app.get('/api/quotes/:id', async (req, res) => {
   try {
     const quote = await Quote.findById(req.params.id);
-    
+
     if (!quote) {
       return res.status(404).json({
         success: false,
         message: 'Quote not found'
       });
     }
-    
+
     res.json({
       success: true,
       quote
@@ -343,20 +361,20 @@ app.get('/api/quotes/:id', async (req, res) => {
 app.patch('/api/quotes/:id/status', async (req, res) => {
   try {
     const { status } = req.body;
-    
+
     const quote = await Quote.findByIdAndUpdate(
       req.params.id,
       { status, updatedAt: Date.now() },
       { new: true }
     );
-    
+
     if (!quote) {
       return res.status(404).json({
         success: false,
         message: 'Quote not found'
       });
     }
-    
+
     res.json({
       success: true,
       message: 'Quote status updated',
@@ -375,14 +393,14 @@ app.patch('/api/quotes/:id/status', async (req, res) => {
 app.delete('/api/quotes/:id', async (req, res) => {
   try {
     const quote = await Quote.findByIdAndDelete(req.params.id);
-    
+
     if (!quote) {
       return res.status(404).json({
         success: false,
         message: 'Quote not found'
       });
     }
-    
+
     res.json({
       success: true,
       message: 'Quote deleted successfully'
@@ -398,8 +416,8 @@ app.delete('/api/quotes/:id', async (req, res) => {
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ 
-    success: true, 
+  res.json({
+    success: true,
     message: 'Server is running',
     timestamp: new Date()
   });
