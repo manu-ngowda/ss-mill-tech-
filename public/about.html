@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>JMK</title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,600,700&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .container2 {
+      padding: 20px 20px;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      }
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .mvv-card {
+            border-radius: 16px;
+            padding: 60px 45px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mvv-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .mvv-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .mvv-card:hover::before {
+            opacity: 1;
+        }
+
+        .mission {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        .vision {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+        }
+
+        .values {
+            background: linear-gradient(135deg, #8b3a3a 0%, #a94442 100%);
+        }
+
+        .mvv-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 35px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.4s ease, background 0.4s ease;
+        }
+
+        .mvv-card:hover .mvv-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .mvv-icon svg {
+            width: 60px;
+            height: 60px;
+        }
+
+        h2 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cards{
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05em;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .mvv-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 15px;
+            }
+
+            .mvv-card {
+                padding: 45px 30px;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+
+            p {
+                font-size: 1em;
+            }
+
+            .mvv-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .mvv-icon svg {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <!-- header section strats -->
+    <div class="top_nav">
+      <div class="container">
+        <div class="contact_link-container">
+          <a href="" class="contact_link1">
+            <img src="images/location.png" alt="" />
+            <span>
+               Peenya, Bengaluru - 560058
+            </span>
+          </a>
+          <a href="" class="contact_link2">
+            <img src="images/call.png" alt="" />
+            <span>
+              Call : +91 8553896102
+            </span>
+          </a>
+          <a href="" class="contact_link3">
+            <img src="images/mail.png" alt="" />
+            <span>
+              ssmilltech@gmail.com
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <img src="logo1.png" alt="" />
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse ml-auto" id="navbarSupportedContent">
+            <ul class="navbar-nav  ">
+              <li class="nav-item ">
+                <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="about.html"> About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="applications.html"> Applications </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="capabilities.html"> Capabilities </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="careers.html">Careers</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+
+  <!-- about section -->
+
+  <section class="about_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2><span>About us</span></h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6 px-0">
+          <div class="img_container">
+            <div class="img-box">
+              <img src="images/about-img.png" alt="" />
+            </div>
+            <div class="btn-box">
+              <a href="quote.html">
+                Get Quote
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 px-0">
+          <div class="detail-box">
+            <!--<h3>
+              Metal
+            </h3>-->
+            <p>
+              <span style="font-size: 45px;">E</span>stablished in 2006, AceInotec Mfg. based out in Bangalore, India exclusively caters to industries which require precision manufacturing solutions. We have both in-house manufacturing solutions and Operated manufacturing technologies with over 150,000 Sq.ft. of production space to tackle low to high volume standard and custom engineered components.
+            </p>
+            <br><br>
+            <p>
+              AceInotec Precision Manufacturing has developed into a world class manufacturer due in part to a philosophy of being the best, 
+              most innovative, and lowest cost producer of custom engineered Precision machining components and assemblies. 
+              Our years of combined experience and relentless pursuit of economical solutions to complex manufacturing challenges 
+              has positioned Prompt as an industry leader. We strive for continuous improvement with a commitment to lean manufacturing 
+              and promote the attitude of providing superior customer service company wide. Our solid reputation and loyal customer base 
+              have been established through a clear understanding of the unique needs of each customer. In today’s “do more with less” 
+              environment the Prompt team leads the way in on-time delivery, production runs, small lot sizes, short lead times, 
+              and 100% quality at a competitive price.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end about section -->
+   <!--Values section-->
+    <div class="container2">
+        <div class="mvv-grid">
+            <div class="mvv-card mission">
+                <div class="mvv-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="6" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="12" cy="12" r="2" fill="white"/>
+                    </svg>
+                </div>
+                <h2>Our Mission</h2>
+                <p class="cards">To supply cost-effective manufacturing solutions of the highest standard with a strong service orientation.</p>
+            </div>
+
+            <div class="mvv-card vision">
+                <div class="mvv-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="white"/>
+                    </svg>
+                </div>
+                <h2>Our Vision</h2>
+                <p class="cards">To be world's leader in producing high precision engineering components with desired quality, on time delivery and right cost</p>
+            </div>
+
+            <div class="mvv-card values">
+                <div class="mvv-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="white"/>
+                    </svg>
+                </div>
+                <h2>Our Values</h2>
+                <p class="cards">Acelnotec emphasizes on the 3 pillar values: Production at Quality Requirements, On time Production, and Attractive costs</p>
+            </div>
+        </div>
+      </div>
+
+
+  <!-- info section -->
+  <section class="info_section ">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="info_logo">
+            <a class="navbar-brand" href="index.html">
+              <img src="logo1.png" alt="" />
+              <span>
+                SS MILL TECH
+              </span>
+            </a>
+            <p>
+              #16/1, 2nd Cross, Mariyappa Complex, Ganapathi Nagar, Peenya 3rd Stage, Bengaluru - 560058
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_links">
+            <h5>
+              Useful Link
+            </h5>
+            <ul>
+              <li>
+                <a href="capabilities.html">
+                  Capabilities
+                </a>
+              </li>
+              <li>
+                <a href="applications.html">
+                  Applications
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Contact
+                </a>
+              </li>
+              <li>
+                <a href="careers.html">
+                  Careers
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_info">
+            <h5>
+              Contact Us
+            </h5>
+            <p>
+              +91 8553896102<br>
+              ssmilltech@gmail.com<br>
+            </p>
+          </div>
+        </div>
+
+
+        <div class="col-md-3">
+          <div class="info_form ">
+            <div class="social_box">
+              <a href="">
+                <img src="images/fb.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/linkedin.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/instagram.png" alt="">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end info_section -->
+
+
+
+
+  <!-- footer section -->
+  <footer class="container-fluid footer_section">
+    <p>
+      &copy; 2026 All Rights Reserved. Design by
+      <a href="https://www.linkedin.com/in/manu-n-a97709298/">Manu</a>
+    </p>
+  </footer>
+  <!-- footer section -->
+
+  <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+</body>
+
+</html>

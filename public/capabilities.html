@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!-- Basic -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <!-- Mobile Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- Site Metas -->
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+
+  <title>JMK</title>
+
+  <!-- bootstrap core css -->
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+
+  <!-- fonts style -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Poppins:400,600,700&display=swap" rel="stylesheet" />
+
+  <!-- Custom styles for this template -->
+  <link href="css/style.css" rel="stylesheet" />
+  <!-- responsive style -->
+  <link href="css/responsive.css" rel="stylesheet" />
+</head>
+<style>
+  .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #000000;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .underline {
+            width: 120px;
+            height: 4px;
+            background: #ffed00;
+            margin: 0 auto 50px;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .capability-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #8b3a3a, #a94442);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .capability-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #8b3a3a 0%, #a94442 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        .icon svg {
+            width: 60px;
+            height: 60px;
+            fill: white;
+        }
+
+        h2 {
+            color: #5a3a6b;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd89b 0%, #ffbb70 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+</style>
+<body class="sub_page">
+  <div class="hero_area">
+<!-- header section strats -->
+    <div class="top_nav">
+      <div class="container">
+        <div class="contact_link-container">
+          <a href="" class="contact_link1">
+            <img src="images/location.png" alt="" />
+            <span>
+               Peenya, Bengaluru - 560058
+            </span>
+          </a>
+          <a href="" class="contact_link2">
+            <img src="images/call.png" alt="" />
+            <span>
+              Call : +91 8553896102
+            </span>
+          </a>
+          <a href="" class="contact_link3">
+            <img src="images/mail.png" alt="" />
+            <span>
+              ssmilltech@gmail.com
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <img src="logo1.png" alt="" />
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse ml-auto" id="navbarSupportedContent">
+            <ul class="navbar-nav  ">
+              <li class="nav-item ">
+                <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html"> About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="applications.html"> Applications </a>
+              </li>
+              <li class="nav-item active">
+                <a class="nav-link" href="capabilities.html"> Capabilities </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="careers.html">Careers</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- end header section -->
+  </div>
+  <section class="about_section layout_padding">
+    <div class="container">
+      <h1>In-House Capabilities</h1>
+        <div class="underline"></div>
+      <div class="row">
+        <div class="col-md-6 px-0">
+          <div class="img_container">
+            <div class="img-box">
+              <img src="images/about-img.png" alt="" />
+            </div>
+            <div class="btn-box">
+              <a href="quote.html">
+                Get Quote
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 px-0">
+          <div class="detail-box">
+            <!--<h3>
+              Metal
+            </h3>-->
+            <p>
+              <span style="font-size: 45px;">E</span>stablished in 2006, AceInotec Mfg. based out in Bangalore, India exclusively caters to industries which require precision manufacturing solutions. We have both in-house manufacturing solutions and Operated manufacturing technologies with over 150,000 Sq.ft. of production space to tackle low to high volume standard and custom engineered components.
+            </p>
+            <br><br>
+            <p>
+              To meet needs not covered by our in-house capability, we have developed a network of trusted 
+              and controlled local sub-contractors through our supplier management method. You gain all the 
+              benefits of working with us, even when production is off-site. We design, oversee and manage 
+              production partnerships so that your production is reliable and sustainable over the long term.
+              All our services, especially but not only QA and QC, are integrated into our collaborations with 
+              our partners and our control over the entire production process at the sub-contractor’s end 
+              ensures the same AceInotec quality everywhere. That way, they are effectively an extension of our
+              in-house production capacity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end about section -->
+
+  <!-- capabilities section -->
+   <div class="container">
+        <div class="capabilities-grid">
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 18H8v-4h4v4zm0-6H8V8h4v6zm6 6h-4v-4h4v4zm0-6h-4V8h4v6z"/>
+                    </svg>
+                </div>
+                <h2>PRECISION CNC MACHINING</h2>
+                <p>The Promise of Consistent Quality (Precision CNC machining Operations, Prototypes to Mass production capabilities)</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                    </svg>
+                </div>
+                <h2>PRECISION CNC TURNING & MULTITASKING</h2>
+                <p>Turn Mill Centers, Turning Centers, Profile Grinding, Sliding Heads</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 10v6c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h12l4 4h2c1.1 0 2 .9 2 2zM8 14h8v-4H8v4z"/>
+                    </svg>
+                </div>
+                <h2>CNC EDM MACHINING & BROACHING</h2>
+                <p>Secondary Finishing: Cyl, Surface & Profile Grinding, Honing, Lapping, EDM, Thread Rolling, etc.</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="8" cy="12" r="3"/>
+                        <circle cx="16" cy="12" r="3"/>
+                        <path d="M8 9V6c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v3"/>
+                        <path d="M8 15v3c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3"/>
+                    </svg>
+                </div>
+                <h2>PROTOTYPING & MASS PRODUCTION</h2>
+                <p>Offering you a complete solution that helps you achieve success from concept to prototype to production</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="8" cy="12" r="3"/>
+                        <circle cx="16" cy="12" r="3"/>
+                        <path d="M8 9V6c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v3"/>
+                        <path d="M8 15v3c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2v-3"/>
+                    </svg>
+                </div>
+                <h2>REVERSE ENGINEERING & GAUGES FIXTURES DESIGN</h2>
+                <p>Our in-house engineering department has the tools to create solid models and fully dimensioned product drawings</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="3"/>
+                        <circle cx="6" cy="6" r="2"/>
+                        <circle cx="18" cy="6" r="2"/>
+                        <circle cx="6" cy="18" r="2"/>
+                        <circle cx="18" cy="18" r="2"/>
+                        <path d="M8 6h8M6 8v8M18 8v8M8 18h8"/>
+                    </svg>
+                </div>
+                <h2>SUBASSEMBLY & VALUE ADDED SERVICES</h2>
+                <p>quality contract assembly and fulfilment services, offering wide range of Value-added services</p>
+            </div>
+
+            <div class="capability-card">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="8"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="12" cy="8" r="1.5"/>
+                        <circle cx="16" cy="12" r="1.5"/>
+                        <circle cx="12" cy="16" r="1.5"/>
+                        <circle cx="8" cy="12" r="1.5"/>
+                    </svg>
+                </div>
+                <h2>QUALITY & METROLOGY</h2>
+                <p>Providing quality components to the world's leading companies for almost two decades</p>
+            </div>
+        </div>
+    </div>
+
+  <!-- product section -->
+  <section class="product_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>
+          Our Products
+        </h2>
+      </div>
+      <div class="product_container">
+        <div class="box">
+          <img src="images/p-1.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-2.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-3.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-4.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-5.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-6.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-7.jpg" alt="" />
+        </div>
+        <div class="box">
+          <img src="images/p-8.jpg" alt="" />
+        </div>
+      </div>
+      <div class="btn-box">
+        <a href="">
+          See More
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- end product section -->
+
+  <!-- info section -->
+  <section class="info_section ">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="info_logo">
+            <a class="navbar-brand" href="index.html">
+              <img src="logo1.png" alt="" />
+              <span>
+                SS MILL TECH
+              </span>
+            </a>
+            <p>
+              #16/1, 2nd Cross, Mariyappa Complex, Ganapathi Nagar, Peenya 3rd Stage, Bengaluru - 560058
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_links">
+            <h5>
+              Useful Link
+            </h5>
+            <ul>
+              <li>
+                <a href="capabilities.html">
+                  Capabilities
+                </a>
+              </li>
+              <li>
+                <a href="applications.html">
+                  Applications
+                </a>
+              </li>
+              <li>
+                <a href="contact.html">
+                  Contact
+                </a>
+              </li>
+              <li>
+                <a href="careers.html">
+                  Careers
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info_info">
+            <h5>
+              Contact Us
+            </h5>
+            <p>
+              +91 8553896102<br>
+              ssmilltech@gmail.com<br>
+            </p>
+          </div>
+        </div>
+
+
+        <div class="col-md-3">
+          <div class="info_form ">
+            <div class="social_box">
+              <a href="">
+                <img src="images/fb.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/linkedin.png" alt="">
+              </a>
+              <a href="">
+                <img src="images/instagram.png" alt="">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- end info_section -->
+
+
+
+
+  <!-- footer section -->
+  <footer class="container-fluid footer_section">
+    <p>
+      &copy; 2026 All Rights Reserved. Design by
+      <a href="https://www.linkedin.com/in/manu-n-a97709298/">Manu</a>
+    </p>
+  </footer>
+  <!-- footer section -->
+
+  <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.js"></script>
+</body>
+
+</html>
