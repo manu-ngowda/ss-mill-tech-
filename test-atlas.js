@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 // Replace with your actual connection string
-const uri = 'mongodb+srv://manungowda373_db_user:qbGZNygzx57rIow1@cluster0.acev3h1.mongodb.net/ssmilltech?appName=Cluster0'
+const uri = 'mongodb+srv://manungowda373_db_user:<passoword>@cluster0.acev3h1.mongodb.net/ssmilltech?appName=Cluster0'
 console.log('🔌 Testing MongoDB Atlas connection...');
 console.log('🌐 Cluster:', 'cluster-m.sk6pm8e.mongodb.net');
 
